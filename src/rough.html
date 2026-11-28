@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AvanPark — Brand Identity</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --obsidian: #111111;
+        --warm-white: #f5f5f2;
+        --titanium: #777c85;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--warm-white);
+        color: var(--obsidian);
+      }
+
+      .brand-board {
+        max-width: 1200px;
+        margin: auto;
+        padding: 70px 40px;
+      }
+
+      .brand-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 90px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: -1.5px;
+      }
+
+      .logo-mark {
+        width: 42px;
+        height: 42px;
+        background: var(--obsidian);
+        color: white;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        font-size: 20px;
+        letter-spacing: -2px;
+      }
+
+      .edition {
+        color: var(--titanium);
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+
+      .hero {
+        background: var(--obsidian);
+        color: var(--warm-white);
+        min-height: 430px;
+        border-radius: 24px;
+        padding: 65px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::after {
+        content: "AP";
+        position: absolute;
+        right: -15px;
+        bottom: -100px;
+        font-size: 370px;
+        font-weight: 800;
+        letter-spacing: -35px;
+        color: rgba(245, 245, 242, 0.035);
+      }
+
+      .hero-label {
+        color: var(--titanium);
+        font-size: 12px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+      }
+
+      .hero h1 {
+        font-size: clamp(42px, 7vw, 76px);
+        letter-spacing: -5px;
+        line-height: 1.05;
+        max-width: 700px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero p {
+        color: #b9bbc0;
+        margin-top: 25px;
+        font-size: 16px;
+        line-height: 1.8;
+        max-width: 450px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .palette {
+        margin-top: 90px;
+      }
+
+      .section-title {
+        font-size: 26px;
+        letter-spacing: -1px;
+        margin-bottom: 30px;
+      }
+
+      .colors {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .color-card {
+        border: 1px solid #e4e4e0;
+        border-radius: 16px;
+        overflow: hidden;
+        background: white;
+      }
+
+      .swatch {
+        height: 180px;
+      }
+
+      .color-info {
+        padding: 20px;
+      }
+
+      .color-info h3 {
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+
+      .color-info span {
+        font-size: 13px;
+        color: var(--titanium);
+      }
+
+      .typography {
+        margin-top: 90px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .type-sample {
+        font-size: clamp(42px, 6vw, 65px);
+        font-weight: 700;
+        letter-spacing: -4px;
+        line-height: 1.1;
+      }
+
+      .type-description {
+        color: var(--titanium);
+        line-height: 1.8;
+        font-size: 14px;
+      }
+
+      .dark-logo {
+        margin-top: 80px;
+        background: var(--obsidian);
+        color: var(--warm-white);
+        border-radius: 20px;
+        padding: 70px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .dark-logo .logo-mark {
+        background: var(--warm-white);
+        color: var(--obsidian);
+        width: 65px;
+        height: 65px;
+        font-size: 29px;
+      }
+
+      .dark-logo .logo {
+        font-size: 34px;
+      }
+
+      .tagline {
+        color: var(--titanium);
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+
+      footer {
+        margin-top: 70px;
+        display: flex;
+        justify-content: space-between;
+        color: var(--titanium);
+        font-size: 12px;
+      }
+
+      @media (max-width: 700px) {
+        .brand-board {
+          padding: 35px 20px;
+        }
+        .brand-header {
+          margin-bottom: 45px;
+        }
+        .hero {
+          padding: 35px 25px;
+          min-height: 350px;
+        }
+        .hero h1 {
+          letter-spacing: -2px;
+        }
+        .colors {
+          grid-template-columns: 1fr;
+        }
+        .swatch {
+          height: 130px;
+        }
+        .typography {
+          grid-template-columns: 1fr;
+        }
+        .edition {
+          display: none;
+        }
+        footer {
+          gap: 15px;
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="brand-board">
+      <header class="brand-header">
+        <div class="logo">
+          <div class="logo-mark">AP</div>
+          AvanPark
+        </div>
+        <div class="edition">Brand Identity / 2026</div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-label">Independent Software Company</div>
+        <h1>Technology,<br />thoughtfully built.</h1>
+        <p>
+          Creating intelligent software products through thoughtful design,
+          purposeful innovation and simplicity.
+        </p>
+      </section>
+
+      <section class="palette">
+        <h2 class="section-title">Our Colour Language.</h2>
+
+        <div class="colors">
+          <div class="color-card">
+            <div class="swatch" style="background: #111111"></div>
+            <div class="color-info">
+              <h3>Obsidian Black</h3>
+              <span>#111111</span>
+            </div>
+          </div>
+
+          <div class="color-card">
+            <div class="swatch" style="background: #f5f5f2"></div>
+            <div class="color-info">
+              <h3>Warm White</h3>
+              <span>#F5F5F2</span>
+            </div>
+          </div>
+
+          <div class="color-card">
+            <div class="swatch" style="background: #777c85"></div>
+            <div class="color-info">
+              <h3>Soft Titanium</h3>
+              <span>#777C85</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="typography">
+        <div>
+          <h2 class="section-title">Typography.</h2>
+          <div class="type-sample">Simplicity<br />is our standard.</div>
+        </div>
+
+        <p class="type-description">
+          Inter is our starting typeface. Clean proportions, confident headings,
+          comfortable readability and carefully controlled spacing create a
+          distinctive digital experience.
+        </p>
+      </section>
+
+      <section class="dark-logo">
+        <div class="logo-mark">AP</div>
+        <div class="logo">AvanPark</div>
+        <div class="tagline">TECHNOLOGY, THOUGHTFULLY BUILT.</div>
+      </section>
+
+      <footer>
+        <span>© 2026 AvanPark</span>
+        <span>Designed with purpose.</span>
+      </footer>
+    </main>
+  </body>
+</html>
