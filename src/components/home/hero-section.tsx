@@ -222,9 +222,7 @@ export function HeroSection() {
             variants={fadeUp}
             className="text-display max-w-4xl text-7xl font-semibold"
           >
-            Technology,
-            <br />
-            thoughtfully built.
+            We Craft, Build & Grow Exceptional Digital Experiences.
           </motion.h1>
 
           <motion.p
@@ -232,8 +230,8 @@ export function HeroSection() {
             className="mt-8 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8"
           >
             We create intelligent software products and digital experiences that
-            simplify complexity, solve meaningful problems, and move ideas
-            forward.
+            solve meaningful problems, simplify complexity, and create lasting
+            value.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-3">
