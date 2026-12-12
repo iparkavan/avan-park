@@ -13,7 +13,6 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-
 const serviceGroups = [
   {
     title: "UI/UX Design & Development",
@@ -38,26 +37,45 @@ const serviceGroups = [
         title: "eCommerce & Shopify Websites",
         description: "Help people discover and choose products.",
       },
+      {
+        title: "Interior Design",
+        description:
+          "Create thoughtful spaces that balance aesthetics and functionality.",
+      },
     ],
   },
+  // {
+  //   title: "Branding & Marketing",
+  //   services: [
+  //     {
+  //       title: "Brand Strategy & Identity",
+  //       description: "Define a distinct direction for your brand.",
+  //     },
+  //     {
+  //       title: "Graphic Design",
+  //       description: "Keep the details consistent wherever you appear.",
+  //     },
+  //     {
+  //       title: "Video Production & Motion Graphics",
+  //       description: "Explain ideas through movement and film.",
+  //     },
+  //     {
+  //       title: "Social Media Marketing",
+  //       description: "Create content for ongoing conversations.",
+  //     },
+  //     {
+  //       title: "SEO & AI Search Optimisation",
+  //       description: "Make useful content easier to find.",
+  //     },
+  //   ],
+  // },
   {
-    title: "Branding & Marketing",
+    title: "AI & Emerging Technologies",
     services: [
       {
-        title: "Brand Strategy & Identity",
-        description: "Define a distinct direction for your brand.",
-      },
-      {
-        title: "Graphic Design",
-        description: "Keep the details consistent wherever you appear.",
-      },
-      {
-        title: "Video Production & Motion Graphics",
-        description: "Explain ideas through movement and film.",
-      },
-      {
-        title: "Social Media Marketing",
-        description: "Create content for ongoing conversations.",
+        title: "AI & Machine Learning Solutions",
+        description:
+          "Build intelligent solutions that turn data into insights and simplify complex challenges.",
       },
       {
         title: "SEO & AI Search Optimisation",
@@ -83,7 +101,7 @@ export function SiteNavigationMainMenu() {
         <NavigationMenuItem>
           <NavigationMenuLink
             className={navigationMenuTriggerStyle()}
-            render={<Link href="/#projects">Projects</Link>}
+            render={<Link href="/projects">Projects</Link>}
           />
         </NavigationMenuItem>
         <NavigationMenuItem>
@@ -138,7 +156,7 @@ export function SiteNavigationMainMenu() {
                 >
                   <Image
                     src="/imges/avanpark-finance.png"
-                    alt="AvanPark Finance product design concept"
+                    alt="AvanPark  Finance product design concept"
                     fill
                     sizes="(max-width: 1024px) 40vw, 288px"
                     className="object-cover transition-transform duration-500 hover:scale-[1.03]"
@@ -146,7 +164,7 @@ export function SiteNavigationMainMenu() {
                 </Link>
                 <div className="pt-4 md:pt-1 lg:pt-5">
                   <h3 className="text-lg font-medium tracking-tight">
-                    AvanPark Finance
+                    Learnify
                   </h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">
                     Explore the digital product design case study.
