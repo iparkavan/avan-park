@@ -28,10 +28,12 @@ export function SiteFooter() {
             >
               <Logo width={50} height={40} className="h-10 w-auto md:h-12" />
             </motion.span>
-            <AvanParkNameLogo theme={theme} width={250} />
-            {/* <span className="text-base text-xl font-semibold tracking-tight">
-              AvanPark
-            </span> */}
+            <motion.span
+              whileHover={shouldReduceMotion ? undefined : { x: 2 }}
+              transition={{ type: "spring", stiffness: 360, damping: 24 }}
+            >
+              <AvanParkNameLogo theme={theme} width={250} />
+            </motion.span>
           </Link>
           <p className="mt-4 text-sm text-muted-foreground">
             Technology, thoughtfully built.
