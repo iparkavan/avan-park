@@ -13,6 +13,7 @@ import {
 import { motion, useReducedMotion } from "framer-motion";
 
 import { SiteFooter } from "@/components/site/site-footer";
+import { PageTitleText } from "@/components/site/page-title-text";
 import { fadeUp, stagger } from "@/lib/animation";
 
 const values = [
@@ -75,7 +76,10 @@ export function CareersPage() {
               Careers at AvanPark
             </p>
             <h1 className="text-display max-w-3xl text-5xl font-semibold sm:text-6xl md:text-7xl">
-              Do thoughtful work. Keep growing.
+              <PageTitleText
+                text="Do thoughtful work. Keep growing."
+                accent="thoughtful"
+              />
             </h1>
             <p className="mt-7 max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
               We believe good work comes from curiosity, care, and people who

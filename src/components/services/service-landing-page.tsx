@@ -12,6 +12,7 @@ import {
 import { motion, useReducedMotion } from "framer-motion";
 
 import { SiteFooter } from "@/components/site/site-footer";
+import { PageTitleText } from "@/components/site/page-title-text";
 import { fadeUp, stagger } from "@/lib/animation";
 import {
   servicePages,
@@ -37,7 +38,10 @@ export function ServiceLandingPage({ service }: { service: ServicePageKey }) {
               {content.title}
             </p>
             <h1 className="text-display max-w-3xl text-5xl font-semibold sm:text-6xl md:text-7xl">
-              {content.headline}
+              <PageTitleText
+                text={content.headline}
+                accent={content.titleAccent}
+              />
             </h1>
             <p className="mt-7 max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
               {content.intro}

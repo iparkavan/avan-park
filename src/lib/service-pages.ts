@@ -5,6 +5,7 @@ export const servicePages = {
       "Design a mobile experience people can understand and enjoy, from the first user journey to developer-ready screens.",
     title: "Mobile App Design",
     headline: "Useful, intuitive apps—right where life happens.",
+    titleAccent: "intuitive apps",
     intro:
       "We turn your product idea into a mobile experience that feels natural in the hand. Every flow, screen, and interaction is designed around the people who will use it.",
     conversationTitle: "First, let’s understand the people behind the taps.",
@@ -62,6 +63,7 @@ export const servicePages = {
       "Make complex software feel clear with product strategy, SaaS UX, interface design, and development collaboration.",
     title: "SaaS & Web App Design",
     headline: "Complex products, made clear and confident.",
+    titleAccent: "Complex products",
     intro:
       "We bring structure to feature-rich software. From onboarding to everyday workflows, we help people understand what to do next—and help your product team build toward a clear direction.",
     conversationTitle: "We begin with your product, not a pile of screens.",
@@ -119,6 +121,7 @@ export const servicePages = {
       "Create a distinctive online store with thoughtful product discovery, clear shopping journeys, and a carefully built storefront.",
     title: "eCommerce & Shopify Websites",
     headline: "Make finding the right thing feel effortless.",
+    titleAccent: "effortless.",
     intro:
       "A great store does more than display products. We create clear, considered shopping experiences that help customers discover, compare, and feel good about choosing.",
     conversationTitle: "We get to know what makes your store yours.",
@@ -176,6 +179,7 @@ export const servicePages = {
       "Shape thoughtful interiors with a collaborative design process, practical space planning, and considered material choices.",
     title: "Interior Design",
     headline: "Spaces that feel like you—and work beautifully.",
+    titleAccent: "beautifully.",
     intro:
       "We create thoughtful interiors around the way you live, work, and gather. From the first conversation to the finishing details, we balance atmosphere with everyday function.",
     conversationTitle: "It starts with how you want the space to feel.",
@@ -233,6 +237,7 @@ export const servicePages = {
       "Explore practical AI and machine learning solutions shaped around real workflows, responsible data use, and measurable needs.",
     title: "AI & Machine Learning Solutions",
     headline: "Put intelligent technology to work on real problems.",
+    titleAccent: "intelligent technology",
     intro:
       "We help teams explore where AI can make a meaningful difference. Starting with your workflow and data, we shape practical solutions that people can understand, evaluate, and use.",
     conversationTitle: "We start with the challenge—not the hype.",
@@ -290,6 +295,7 @@ export const servicePages = {
       "Make useful content easier to discover with a strong technical foundation, clear structure, and people-first search strategy.",
     title: "SEO & AI Search Optimisation",
     headline: "Help the right people find what you’ve made.",
+    titleAccent: "right people",
     intro:
       "Search keeps changing, but useful, clearly structured information still matters. We help strengthen your website’s foundations so people—and search experiences—can better understand what you offer.",
     conversationTitle: "We learn what your audience is actually looking for.",

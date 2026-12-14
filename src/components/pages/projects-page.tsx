@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { SiteFooter } from "@/components/site/site-footer";
+import { PageTitleText } from "@/components/site/page-title-text";
 import { fadeUp, stagger } from "@/lib/animation";
 import { projects } from "@/lib/projects";
 
@@ -27,7 +28,7 @@ export function ProjectsPage() {
               Selected work
             </p>
             <h1 className="text-display max-w-3xl text-5xl font-semibold sm:text-6xl md:text-7xl">
-              Ideas taking shape.
+              <PageTitleText text="Ideas taking shape." accent="Ideas" />
             </h1>
             <p className="mt-7 max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
               A look at concepts and products we&apos;re exploring—from learning

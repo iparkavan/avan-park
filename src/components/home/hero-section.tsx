@@ -8,6 +8,7 @@ import { useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { PageTitleText } from "@/components/site/page-title-text";
 import { fadeUp, stagger } from "@/lib/animation";
 
 interface CursorParticle {
@@ -222,7 +223,10 @@ export function HeroSection() {
             variants={fadeUp}
             className="text-display max-w-4xl text-7xl font-semibold"
           >
-            We Craft, Build & Grow Exceptional Digital Experiences.
+            <PageTitleText
+              text="We Craft, Build & Grow Exceptional Digital Experiences."
+              accent="Exceptional"
+            />
           </motion.h1>
 
           <motion.p
