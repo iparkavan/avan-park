@@ -85,7 +85,7 @@ export function SiteHeader() {
             whileHover={shouldReduceMotion ? undefined : { x: 2 }}
             transition={{ type: "spring", stiffness: 360, damping: 24 }}
           >
-            <AvanParkNameLogo theme={theme} />
+            <AvanParkNameLogo />
           </motion.span>
         </Link>
 

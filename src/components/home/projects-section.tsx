@@ -33,7 +33,7 @@ export function ProjectsSection() {
           <Button
             variant="outline"
             className="flex-row flex-nowrap gap-2 rounded-full px-5"
-            render={<Link href="/#projects" />}
+            render={<Link href="/projects" />}
           >
             <span className="whitespace-nowrap">View all projects</span>
             <ArrowUpRight className="size-4 shrink-0" />

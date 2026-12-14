@@ -32,7 +32,7 @@ export function SiteFooter() {
               whileHover={shouldReduceMotion ? undefined : { x: 2 }}
               transition={{ type: "spring", stiffness: 360, damping: 24 }}
             >
-              <AvanParkNameLogo theme={theme} width={250} />
+              <AvanParkNameLogo width={250} />
             </motion.span>
           </Link>
           <p className="mt-4 text-sm text-muted-foreground">
@@ -51,16 +51,22 @@ export function SiteFooter() {
             Home
           </Link>
           <Link
-            href="/#projects"
+            href="/projects"
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             Projects
           </Link>
           <Link
-            href="/#capabilities"
+            href="/about"
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             About
+          </Link>
+          <Link
+            href="/careers"
+            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Careers
           </Link>
           <Link
             href="/contact"

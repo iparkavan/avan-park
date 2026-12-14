@@ -17,30 +17,35 @@ const serviceGroups = [
   {
     title: "UI/UX Design & Development",
     services: [
-      {
-        title: "UX Research & Design Audits",
-        description: "Find the friction in an existing experience.",
-      },
+      // {
+      //   title: "UX Research & Design Audits",
+      //   description: "Find the friction in an existing experience.",
+      // },
       {
         title: "Website Design & Development",
         description: "Make your offer clear and easy to use.",
+        href: "/website-design-development",
       },
       {
         title: "Mobile App Design",
         description: "Shape useful journeys for smaller screens.",
+        href: "/mobile-app-design",
       },
       {
         title: "SaaS & Web App Design",
         description: "Bring clarity to complex product workflows.",
+        href: "/saas-web-app-design",
       },
       {
         title: "eCommerce & Shopify Websites",
         description: "Help people discover and choose products.",
+        href: "/ecommerce-shopify-websites",
       },
       {
         title: "Interior Design",
         description:
           "Create thoughtful spaces that balance aesthetics and functionality.",
+        href: "/interior-design",
       },
     ],
   },
@@ -76,10 +81,12 @@ const serviceGroups = [
         title: "AI & Machine Learning Solutions",
         description:
           "Build intelligent solutions that turn data into insights and simplify complex challenges.",
+        href: "/ai-machine-learning-solutions",
       },
       {
         title: "SEO & AI Search Optimisation",
         description: "Make useful content easier to find.",
+        href: "/seo-ai-search-optimisation",
       },
     ],
   },
@@ -107,7 +114,7 @@ export function SiteNavigationMainMenu() {
         <NavigationMenuItem>
           <NavigationMenuLink
             className={navigationMenuTriggerStyle()}
-            render={<Link href="/#capabilities">About</Link>}
+            render={<Link href="/about">About</Link>}
           />
         </NavigationMenuItem>
         <NavigationMenuItem>
@@ -133,7 +140,7 @@ export function SiteNavigationMainMenu() {
                     {group.services.map((service) => (
                       <li key={service.title}>
                         <Link
-                          href="/#capabilities"
+                          href={service.href}
                           className="group block rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <span className="block text-sm font-medium leading-5 text-primary transition-colors group-hover:text-primary/75">
@@ -151,7 +158,7 @@ export function SiteNavigationMainMenu() {
 
               <aside className="flex flex-col bg-muted/35 p-6 md:col-span-2 md:flex-row md:gap-6 lg:col-span-1 lg:flex-col lg:gap-0 lg:p-6">
                 <Link
-                  href="/#projects"
+                  href="/projects"
                   className="relative block aspect-[1.65] w-full shrink-0 overflow-hidden rounded-md bg-muted md:max-w-[45%] lg:aspect-[1.65] lg:max-w-none"
                 >
                   <Image
@@ -170,7 +177,7 @@ export function SiteNavigationMainMenu() {
                     Explore the digital product design case study.
                   </p>
                   <Link
-                    href="/#projects"
+                    href="/projects"
                     className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/75"
                   >
                     View project
