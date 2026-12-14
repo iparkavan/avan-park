@@ -72,21 +72,18 @@ export function SiteHeader() {
           aria-label="AvanPark home"
           className="flex items-center gap-3"
         >
-          {/* <motion.span
+          <motion.span
             whileHover={
               shouldReduceMotion ? undefined : { rotate: -8, scale: 1.08 }
             }
             whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
             transition={{ type: "spring", stiffness: 380, damping: 20 }}
-            className="flex size-9 items-center justify-center rounded-md bg-primary text-xs font-semibold tracking-tight text-primary-foreground"
           >
-            AP
-          </motion.span> */}
-          <Logo width={10} height={12} className="h-10 w-auto md:h-12" />
+            <Logo width={10} height={12} className="h-10 w-auto md:h-12" />
+          </motion.span>
           <motion.span
             whileHover={shouldReduceMotion ? undefined : { x: 2 }}
             transition={{ type: "spring", stiffness: 360, damping: 24 }}
-            className="text-base text-xl font-semibold tracking-tight"
           >
             <AvanParkNameLogo theme={theme} />
           </motion.span>

@@ -5,9 +5,12 @@ import AvanParkLogo from "@/common/avanpark-name";
 import { Logo } from "@/common/logo";
 import { useTheme } from "next-themes";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 
 export function SiteFooter() {
   const { theme } = useTheme();
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <footer className="border-t border-border bg-background text-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1fr_auto_auto] md:gap-16 md:px-10 md:py-18">
@@ -16,7 +19,15 @@ export function SiteFooter() {
             {/* <span className="flex size-9 items-center justify-center rounded-md bg-primary text-xs font-semibold tracking-tight text-primary-foreground">
               AP
             </span> */}
-            <Logo width={50} height={40} className="h-10 w-auto md:h-12" />
+            <motion.span
+              whileHover={
+                shouldReduceMotion ? undefined : { rotate: -8, scale: 1.08 }
+              }
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
+              transition={{ type: "spring", stiffness: 380, damping: 20 }}
+            >
+              <Logo width={50} height={40} className="h-10 w-auto md:h-12" />
+            </motion.span>
             <AvanParkNameLogo theme={theme} width={250} />
             {/* <span className="text-base text-xl font-semibold tracking-tight">
               AvanPark
