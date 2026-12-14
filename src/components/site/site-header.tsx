@@ -13,6 +13,8 @@ import { useState } from "react";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { SiteNavigationMainMenu } from "./navigation-main-menu";
 import { Logo } from "@/common/logo";
+import AvanParkNameLogo from "@/common/avanpark-name";
+import { useTheme } from "next-themes";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -20,6 +22,7 @@ export function SiteHeader() {
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
   const isHomePage = pathname === "/";
+  const { theme } = useTheme();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 24);
@@ -85,7 +88,7 @@ export function SiteHeader() {
             transition={{ type: "spring", stiffness: 360, damping: 24 }}
             className="text-base text-xl font-semibold tracking-tight"
           >
-            AvanPark
+            <AvanParkNameLogo theme={theme} />
           </motion.span>
         </Link>
 

@@ -1,5 +1,3 @@
-import React from "react";
-
 type LogoProps = {
   size?: number;
   width?: number;
