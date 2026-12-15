@@ -97,36 +97,37 @@ export function WebsiteDesignDevelopmentPage() {
   return (
     <>
       <main className="overflow-hidden bg-background text-foreground">
-        <section className="mx-auto grid min-h-[calc(100svh-5rem)] max-w-7xl items-center gap-12 px-5 pb-20 pt-24 md:px-10 md:pb-28 md:pt-28 lg:grid-cols-[0.9fr_1.1fr]">
+        <section className="mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-7xl items-center gap-10 px-5 pb-16 pt-16 sm:gap-12 sm:pb-20 sm:pt-20 md:px-10 md:pb-28 md:pt-28 lg:grid-cols-[0.9fr_1.1fr]">
           <motion.div
+            className="min-w-0"
             variants={fadeUp}
             initial={revealInitial}
             whileInView="show"
             viewport={{ once: true, amount: 0.25 }}
           >
-            <p className="mb-6 text-xs uppercase tracking-[0.24em] text-muted-foreground">
+            <p className="mb-5 text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground sm:mb-6 sm:text-xs sm:tracking-[0.24em]">
               Website design &amp; development
             </p>
-            <h1 className="text-display max-w-3xl text-5xl font-semibold sm:text-6xl md:text-7xl">
+            <h1 className="text-display max-w-3xl text-4xl font-semibold sm:text-5xl md:text-6xl lg:text-7xl">
               <PageTitleText
                 text="A better website starts with a better conversation."
                 accent="better conversation."
               />
             </h1>
-            <p className="mt-7 max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
+            <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:mt-7 md:text-lg md:leading-8">
               We bring strategy, thoughtful design, and careful development
               together to create a website that feels like you—and works for the
               people you want to reach.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
+                className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-primary px-5 py-3.5 text-center text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 sm:w-auto sm:px-6"
               >
                 Tell us about your project
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
-              <span className="text-sm text-muted-foreground">
+              <span className="text-center text-sm text-muted-foreground sm:text-left">
                 Thoughtful from first hello to launch.
               </span>
             </div>
@@ -138,7 +139,7 @@ export function WebsiteDesignDevelopmentPage() {
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
             transition={{ delay: shouldReduceMotion ? 0 : 0.12 }}
-            className="relative mx-auto w-full max-w-[620px]"
+            className="relative mx-auto min-w-0 w-full max-w-[620px]"
             aria-label="Illustration of a website being designed across desktop and mobile"
             role="img"
           >
@@ -153,8 +154,8 @@ export function WebsiteDesignDevelopmentPage() {
                     your-website.com
                   </div>
                 </div>
-                <div className="grid min-h-[280px] grid-cols-[1fr_0.82fr] sm:min-h-[330px]">
-                  <div className="flex flex-col justify-center p-5 sm:p-8">
+                <div className="grid min-h-[220px] grid-cols-[minmax(0,1fr)_minmax(0,0.82fr)] sm:min-h-[280px] md:min-h-[330px]">
+                    <div className="flex min-w-0 flex-col justify-center p-3 sm:p-5 md:p-8">
                     <span className="mb-5 h-2 w-14 rounded-full bg-foreground/15" />
                     <span className="h-4 w-[90%] rounded-full bg-foreground/80" />
                     <span className="mt-2 h-4 w-[72%] rounded-full bg-foreground/80" />
@@ -183,15 +184,15 @@ export function WebsiteDesignDevelopmentPage() {
                   </div>
                 </div>
               </div>
-              <div className="absolute -bottom-5 right-5 flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-soft sm:right-0">
+              <div className="absolute -bottom-5 right-2 flex max-w-[calc(100%-1rem)] items-center gap-2 rounded-xl border border-border bg-card px-3 py-2.5 shadow-soft sm:right-0 sm:gap-3 sm:px-4 sm:py-3">
                 <span className="flex size-9 items-center justify-center rounded-full bg-muted">
                   <Check className="size-4" />
                 </span>
-                <span>
-                  <span className="block text-xs font-medium">
+                <span className="min-w-0">
+                  <span className="block text-[11px] font-medium sm:text-xs">
                     Made to work everywhere
                   </span>
-                  <span className="mt-1 block text-[10px] text-muted-foreground">
+                  <span className="mt-1 block text-[9px] text-muted-foreground sm:text-[10px]">
                     Desktop · tablet · mobile
                   </span>
                 </span>
@@ -226,7 +227,7 @@ export function WebsiteDesignDevelopmentPage() {
               initial={revealInitial}
               whileInView="show"
               viewport={{ once: true, amount: 0.2 }}
-              className="grid gap-4 sm:grid-cols-3"
+              className="grid gap-4 md:grid-cols-3"
             >
               {[
                 {
@@ -248,7 +249,7 @@ export function WebsiteDesignDevelopmentPage() {
                 <motion.article
                   key={item.number}
                   variants={fadeUp}
-                  className="rounded-2xl border border-border bg-background p-6"
+                  className="min-w-0 rounded-2xl border border-border bg-background p-5 sm:p-6"
                 >
                   <span className="font-mono text-xs tracking-[0.18em] text-muted-foreground">
                     {item.number}
@@ -296,9 +297,9 @@ export function WebsiteDesignDevelopmentPage() {
               <motion.article
                 key={number}
                 variants={fadeUp}
-                className="group grid gap-5 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/20 sm:grid-cols-[auto_1fr_auto] sm:items-start sm:gap-7 sm:p-8"
+                className="group grid min-w-0 gap-5 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-foreground/20 sm:p-6 md:grid-cols-[auto_1fr_auto] md:items-start md:gap-7 md:p-8"
               >
-                <div className="flex items-center gap-4 sm:w-24 sm:flex-col sm:items-start">
+                <div className="flex items-center gap-4 md:w-24 md:flex-col md:items-start">
                   <span className="font-mono text-xs tracking-[0.18em] text-muted-foreground">
                     {number}
                   </span>
@@ -314,7 +315,7 @@ export function WebsiteDesignDevelopmentPage() {
                     {description}
                   </p>
                 </div>
-                <p className="flex items-center gap-2 text-xs text-muted-foreground sm:max-w-52 sm:justify-self-end sm:pt-1">
+                <p className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground md:max-w-52 md:justify-self-end md:pt-1">
                   <Check className="size-4 shrink-0" />
                   {outcome}
                 </p>
@@ -375,11 +376,11 @@ export function WebsiteDesignDevelopmentPage() {
             initial={revealInitial}
             whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
-            className="relative overflow-hidden rounded-3xl border border-border bg-card px-7 py-12 sm:px-12 md:px-16 md:py-16"
+            className="relative min-w-0 overflow-hidden rounded-3xl border border-border bg-card px-5 py-10 sm:px-8 sm:py-12 md:px-16 md:py-16"
           >
             <div className="absolute -right-20 -top-28 size-80 rounded-full bg-[radial-gradient(circle,oklch(0.58_0.012_260_/_0.12),transparent_68%)]" />
-            <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-              <div>
+            <div className="relative flex flex-col items-stretch justify-between gap-7 md:flex-row md:items-end">
+              <div className="min-w-0">
                 <p className="mb-5 text-xs uppercase tracking-[0.24em] text-muted-foreground">
                   Your next step
                 </p>
@@ -394,7 +395,7 @@ export function WebsiteDesignDevelopmentPage() {
               </div>
               <Link
                 href="/contact"
-                className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
+                className="group inline-flex w-full shrink-0 items-center justify-center gap-3 rounded-full bg-primary px-5 py-3.5 text-center text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 md:w-auto md:px-6"
               >
                 Start a conversation
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />

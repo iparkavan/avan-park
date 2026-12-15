@@ -16,11 +16,11 @@ const AvanParkNameLogo: React.FC<AvanParkLogoProps> = ({
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 1769 147"
       width={width}
-      height="auto"
       fill="none"
       role="img"
       aria-label="AvanPark"
       className={`text-[#171717] dark:text-white ${className}`}
+      style={{ height: "auto" }}
     >
       <path d={LOGO_PATH} fill="currentColor" fillRule="evenodd" />
     </svg>

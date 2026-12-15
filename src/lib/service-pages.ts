@@ -55,7 +55,8 @@ export const servicePages = {
           "Reusable components, responsive considerations, and specs your team can act on.",
       },
     ],
-    illustrationLabel: "Mobile app screens and a connected user journey",
+    imageSrc: "/images/mobile-app-design.jpg",
+    imageAlt: "A smartphone displaying a mobile app beside a laptop",
   },
   "saas-web-app-design": {
     metaTitle: "SaaS & Web App Design — AvanPark",
@@ -113,7 +114,8 @@ export const servicePages = {
           "Prototypes, specs, and review checkpoints that connect design to implementation.",
       },
     ],
-    illustrationLabel: "A software dashboard with organized product workflows",
+    imageSrc: "/images/saas-product.jpg",
+    imageAlt: "A laptop displaying a product analytics dashboard",
   },
   "ecommerce-shopify-websites": {
     metaTitle: "eCommerce & Shopify Websites — AvanPark",
@@ -171,7 +173,8 @@ export const servicePages = {
           "Clear next steps from cart to checkout, with fewer avoidable surprises.",
       },
     ],
-    illustrationLabel: "An online storefront with product cards and a shopping cart",
+    imageSrc: "/images/ecommerce.jpg",
+    imageAlt: "A customer paying for a purchase at a shop counter",
   },
   "interior-design": {
     metaTitle: "Interior Design — AvanPark",
@@ -229,7 +232,8 @@ export const servicePages = {
           "Clear design decisions and coordination to support a smoother implementation.",
       },
     ],
-    illustrationLabel: "A calm, carefully planned living space",
+    imageSrc: "/images/interior-design.jpg",
+    imageAlt: "A bright contemporary living room with considered furnishings",
   },
   "ai-machine-learning-solutions": {
     metaTitle: "AI & Machine Learning Solutions — AvanPark",
@@ -287,7 +291,8 @@ export const servicePages = {
           "Practical considerations for integration, evaluation, privacy, and ongoing monitoring.",
       },
     ],
-    illustrationLabel: "An AI workflow connecting useful information to human review",
+    imageSrc: "/images/ai-workflow.jpg",
+    imageAlt: "Laptops and devices arranged on a collaborative work table",
   },
   "seo-ai-search-optimisation": {
     metaTitle: "SEO & AI Search Optimisation — AvanPark",
@@ -345,7 +350,8 @@ export const servicePages = {
           "Prioritized recommendations and a review process focused on learning—not ranking guarantees.",
       },
     ],
-    illustrationLabel: "Search results and a rising visibility report",
+    imageSrc: "/images/search-analytics.jpg",
+    imageAlt: "A laptop showing website analytics and search performance charts",
   },
 } as const;
 

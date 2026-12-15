@@ -20,19 +20,27 @@ export function SiteFooter() {
               AP
             </span> */}
             <motion.span
+              className="shrink-0"
               whileHover={
                 shouldReduceMotion ? undefined : { rotate: -8, scale: 1.08 }
               }
               whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
               transition={{ type: "spring", stiffness: 380, damping: 20 }}
             >
-              <Logo width={50} height={40} className="h-10 w-auto md:h-12" />
+              <Logo
+                width={50}
+                height={40}
+                className="h-8 w-auto sm:h-10 md:h-12"
+              />
             </motion.span>
             <motion.span
               whileHover={shouldReduceMotion ? undefined : { x: 2 }}
               transition={{ type: "spring", stiffness: 360, damping: 24 }}
             >
-              <AvanParkNameLogo width={250} />
+              <AvanParkNameLogo
+                width={250}
+                className="w-28 sm:w-36 md:w-[250px]"
+              />
             </motion.span>
           </Link>
           <p className="mt-4 text-sm text-muted-foreground">
