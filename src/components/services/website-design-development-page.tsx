@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,6 +18,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { SiteFooter } from "@/components/site/site-footer";
 import { PageTitleText } from "@/components/site/page-title-text";
 import { fadeUp, stagger } from "@/lib/animation";
+import { ContactModalTrigger } from "@/components/contact/contact-modal";
 
 const process = [
   {
@@ -120,13 +120,12 @@ export function WebsiteDesignDevelopmentPage() {
               people you want to reach.
             </p>
             <div className="mt-7 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <Link
-                href="/contact"
+              <ContactModalTrigger
                 className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-primary px-5 py-3.5 text-center text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 sm:w-auto sm:px-6"
               >
                 Tell us about your project
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+              </ContactModalTrigger>
               <span className="text-center text-sm text-muted-foreground sm:text-left">
                 Thoughtful from first hello to launch.
               </span>
@@ -393,13 +392,12 @@ export function WebsiteDesignDevelopmentPage() {
                   together.
                 </p>
               </div>
-              <Link
-                href="/contact"
+              <ContactModalTrigger
                 className="group inline-flex w-full shrink-0 items-center justify-center gap-3 rounded-full bg-primary px-5 py-3.5 text-center text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 md:w-auto md:px-6"
               >
                 Start a conversation
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              </ContactModalTrigger>
             </div>
           </motion.div>
         </section>

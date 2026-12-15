@@ -2,17 +2,41 @@
 
 import { useState, type FormEvent } from "react";
 
-import { CircleAlert, Send } from "lucide-react";
+import { ArrowRight, CircleAlert, Send } from "lucide-react";
 
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 
 type FormStatus = "idle" | "not-configured";
 
-export function ContactForm() {
+const timelineOptions = [
+  { value: "not-sure", label: "Not sure yet" },
+  { value: "asap", label: "As soon as possible" },
+  { value: "1-3-months", label: "1–3 months" },
+  { value: "3-6-months", label: "3–6 months" },
+  { value: "flexible", label: "Flexible" },
+];
+
+export function ContactForm({
+  idPrefix = "",
+  layout = "default",
+}: {
+  idPrefix?: string;
+  layout?: "default" | "modal";
+}) {
   const [status, setStatus] = useState<FormStatus>("idle");
+  const fieldId = (id: string) => (idPrefix ? `${idPrefix}-${id}` : id);
+  const isModal = layout === "modal";
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -23,141 +47,270 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-7"
-      aria-describedby="form-connection-note"
+      className={
+        isModal ? "flex flex-1 flex-col justify-between gap-y-3" : "space-y-7"
+      }
+      aria-describedby={fieldId("form-connection-note")}
     >
       {/* Name and Email */}
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div className="space-y-2">
-          <Label htmlFor="full-name" className="text-foreground/80">
-            Full name
+      <div
+        className={
+          isModal ? "grid grid-cols-2 gap-3" : "grid gap-4 sm:grid-cols-2"
+        }
+      >
+        <div className={isModal ? "min-w-0 space-y-1" : "space-y-2"}>
+          <Label
+            className={isModal ? "text-xs" : undefined}
+            htmlFor={fieldId("full-name")}
+          >
+            {isModal ? "Your name" : "Full name"}
+            {isModal && <span className="ml-1 text-destructive">*</span>}
           </Label>
 
           <Input
-            id="full-name"
+            id={fieldId("full-name")}
             name="name"
             autoComplete="name"
             placeholder="Your name"
             required
             minLength={2}
-            className="h-12 rounded-xl border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring/50"
+            className={isModal ? "text-xs sm:text-sm" : undefined}
           />
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="work-email" className="text-foreground/80">
+        <div className={isModal ? "min-w-0 space-y-1" : "space-y-2"}>
+          <Label
+            className={isModal ? "text-xs" : undefined}
+            htmlFor={fieldId("work-email")}
+          >
             Work email
+            {isModal && <span className="ml-1 text-destructive">*</span>}
           </Label>
 
           <Input
-            id="work-email"
+            id={fieldId("work-email")}
             name="email"
             type="email"
             autoComplete="email"
             placeholder="you@company.com"
             required
-            className="h-12 rounded-xl border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring/50"
+            className={isModal ? "text-xs sm:text-sm" : undefined}
           />
         </div>
       </div>
 
       {/* Company */}
 
-      <div className="space-y-2">
-        <Label htmlFor="company" className="text-foreground/80">
-          Company / organisation{" "}
-          <span className="font-normal text-muted-foreground">(optional)</span>
+      <div className={isModal ? "space-y-1" : "space-y-2"}>
+        <Label
+          className={isModal ? "text-xs" : undefined}
+          htmlFor={fieldId("company")}
+        >
+          {isModal ? "Company or website" : "Company / organisation"}
+          {!isModal && (
+            <span className="font-normal text-muted-foreground">
+              {" "}
+              (optional)
+            </span>
+          )}
         </Label>
 
         <Input
-          id="company"
+          id={fieldId("company")}
           name="company"
           autoComplete="organization"
-          placeholder="Where you work"
-          className="h-12 rounded-xl border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring/50"
+          placeholder={isModal ? "Company name or website" : "Where you work"}
+          className={isModal ? "text-xs sm:text-sm" : undefined}
         />
       </div>
 
       {/* Topic */}
 
-      <div className="space-y-2">
-        <Label htmlFor="topic" className="text-foreground/80">
-          What would you like to discuss?
-        </Label>
+      <div
+        className={
+          isModal ? "grid grid-cols-2 gap-3" : "grid gap-4 sm:grid-cols-2"
+        }
+      >
+        <div className={isModal ? "min-w-0 space-y-1" : "space-y-2"}>
+          <Label
+            className={isModal ? "text-xs" : undefined}
+            htmlFor={fieldId("topic")}
+          >
+            {isModal
+              ? "What are you looking for?"
+              : "What would you like to discuss?"}
+            {isModal && <span className="ml-1 text-destructive">*</span>}
+          </Label>
 
-        <select
-          id="topic"
-          name="topic"
-          required
-          defaultValue=""
-          className="h-12 w-full rounded-xl border border-border bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-        >
-          <option value="" disabled>
-            Select a topic
-          </option>
+          <Select name="topic" required defaultValue={null}>
+            <SelectTrigger
+              id={fieldId("topic")}
+              className={isModal ? "w-full min-w-0 text-xs" : "w-full"}
+            >
+              <SelectValue
+                placeholder={isModal ? "Select a service" : "Select a topic"}
+              />
+            </SelectTrigger>
+            <SelectContent>
+              {isModal ? (
+                <>
+                  <SelectItem value="Website Design & Development">
+                    Website Design &amp; Development
+                  </SelectItem>
+                  <SelectItem value="Mobile App Design">
+                    Mobile App Design
+                  </SelectItem>
+                  <SelectItem value="SaaS & Web App Design">
+                    SaaS &amp; Web App Design
+                  </SelectItem>
+                  <SelectItem value="eCommerce & Shopify Websites">
+                    eCommerce &amp; Shopify Websites
+                  </SelectItem>
+                  <SelectItem value="Interior Design">
+                    Interior Design
+                  </SelectItem>
+                  <SelectItem value="AI & Machine Learning Solutions">
+                    AI &amp; Machine Learning Solutions
+                  </SelectItem>
+                  <SelectItem value="SEO & AI Search Optimisation">
+                    SEO &amp; AI Search Optimisation
+                  </SelectItem>
+                  <SelectItem value="Something else">Something else</SelectItem>
+                </>
+              ) : (
+                <>
+                  <SelectItem value="Product development">
+                    Product development
+                  </SelectItem>
+                  <SelectItem value="AI and intelligent systems">
+                    AI and intelligent systems
+                  </SelectItem>
+                  <SelectItem value="Digital experience">
+                    Digital experience
+                  </SelectItem>
+                  <SelectItem value="Partnership">Partnership</SelectItem>
+                  <SelectItem value="Something else">Something else</SelectItem>
+                </>
+              )}
+            </SelectContent>
+          </Select>
+        </div>
 
-          <option>Product development</option>
-          <option>AI and intelligent systems</option>
-          <option>Digital experience</option>
-          <option>Partnership</option>
-          <option>Something else</option>
-        </select>
+        {isModal && (
+          <div className="space-y-1">
+            <Label className="text-xs" htmlFor={fieldId("timeline")}>
+              Timeline
+            </Label>
+            <Select name="timeline" defaultValue="not-sure">
+              <SelectTrigger
+                id={fieldId("timeline")}
+                className="w-full min-w-0 text-xs"
+              >
+                <SelectValue>
+                  {(value: unknown) =>
+                    timelineOptions.find((option) => option.value === value)
+                      ?.label ?? ""
+                  }
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {timelineOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
       </div>
 
       {/* Message */}
 
-      <div className="space-y-2">
-        <Label htmlFor="message" className="text-foreground/80">
-          Project details / message
+      <div className={isModal ? "space-y-1" : "space-y-2"}>
+        <Label
+          className={isModal ? "text-xs" : undefined}
+          htmlFor={fieldId("message")}
+        >
+          {isModal ? "What are you working on?" : "Project details / message"}
+          {isModal && <span className="ml-1 text-destructive">*</span>}
         </Label>
 
         <Textarea
-          id="message"
+          id={fieldId("message")}
           name="message"
-          placeholder="A little context about what you have in mind…"
+          placeholder={
+            isModal
+              ? "A little context about the challenge, project, or idea"
+              : "A little context about what you have in mind…"
+          }
           required
           minLength={20}
-          rows={6}
-          className="min-h-32 resize-y rounded-xl border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring/50"
+          rows={isModal ? 2 : 6}
+          className={isModal ? "py-1.5 text-xs sm:text-sm" : undefined}
         />
       </div>
 
       {/* Submission status */}
 
       {status === "not-configured" && (
-        <div
-          role="alert"
-          className="flex gap-3 rounded-xl border border-border bg-muted/50 p-4 text-sm leading-6 text-foreground/80"
+        <Alert
+          variant={isModal ? "destructive" : "default"}
+          className={isModal ? "p-2 text-xs" : undefined}
         >
           <CircleAlert className="mt-0.5 size-4 shrink-0" />
 
-          <p>
-            This form isn&apos;t connected to a message service yet. No message was
-            sent. Please configure a submission endpoint and contact details
+          <AlertDescription className={isModal ? "text-xs" : undefined}>
+            This form isn&apos;t connected to a message service yet. No message
+            was sent. Please configure a submission endpoint and contact details
             before accepting enquiries.
-          </p>
-        </div>
+          </AlertDescription>
+        </Alert>
       )}
 
       {/* Submit button */}
 
-      <Button
-        type="submit"
-        variant="hero"
-        size="lg"
-        className="flex-row flex-nowrap gap-2 rounded-full px-5"
+      <div
+        className={
+          isModal
+            ? "flex flex-col gap-2 pt-1 sm:flex-row sm:items-center"
+            : "space-y-7"
+        }
       >
-        <span className="whitespace-nowrap">Send message</span>
-        <Send className="size-4 shrink-0" />
-      </Button>
+        <Button
+          type="submit"
+          variant={isModal ? "default" : "hero"}
+          size={isModal ? "default" : "lg"}
+          className={
+            isModal
+              ? "h-8 px-3 text-xs"
+              : "flex-row flex-nowrap gap-2 rounded-full px-5"
+          }
+        >
+          <span className="whitespace-nowrap">
+            {isModal ? "Submit" : "Send message"}
+          </span>
+          {isModal ? (
+            <ArrowRight className="size-4 shrink-0" />
+          ) : (
+            <Send className="size-4 shrink-0" />
+          )}
+        </Button>
 
-      <p
-        id="form-connection-note"
-        className="text-xs leading-5 text-muted-foreground"
-      >
-        Your details stay in this page; submission is not connected yet.
-      </p>
+        <p
+          id={fieldId("form-connection-note")}
+          className={
+            isModal
+              ? "text-[11px] leading-4 text-muted-foreground"
+              : "text-xs leading-5 text-muted-foreground"
+          }
+        >
+          {isModal
+            ? "Submissions are not connected yet; no message will be sent."
+            : "Your details stay in this page; submission is not connected yet."}
+        </p>
+      </div>
     </form>
   );
 }

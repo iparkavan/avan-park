@@ -12,6 +12,7 @@ import {
 } from "framer-motion";
 import { useState } from "react";
 
+import { ContactModalTrigger } from "@/components/contact/contact-modal";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { SiteNavigationMainMenu } from "./navigation-main-menu";
 import { Logo } from "@/common/logo";
@@ -135,8 +136,7 @@ export function SiteHeader() {
               }}
               className="relative hidden sm:block"
             >
-              <Link
-                href="/contact"
+              <ContactModalTrigger
                 className="group relative block overflow-hidden bg-primary rounded-lg px-5 py-2.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/85"
               >
                 <span className="relative z-10">Let&apos;s talk</span>
@@ -155,7 +155,7 @@ export function SiteHeader() {
                   }}
                   className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/20 to-transparent"
                 />
-              </Link>
+              </ContactModalTrigger>
             </motion.div>
             <button
               type="button"
@@ -323,13 +323,12 @@ export function SiteHeader() {
               >
                 Careers
               </Link>
-              <Link
-                href="/contact"
+              <ContactModalTrigger
                 onClick={closeMobileMenu}
                 className="mt-2 rounded-lg bg-primary px-3 py-3 text-center text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
               >
                 Let&apos;s talk
-              </Link>
+              </ContactModalTrigger>
             </div>
           </motion.nav>
         )}

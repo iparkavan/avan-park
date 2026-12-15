@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 import { Geist, Geist_Mono } from "next/font/google";
+import { ContactModalProvider } from "@/components/contact/contact-modal";
 import { SiteHeader } from "@/components/site/site-header";
 import { ThemeProvider } from "@/components/site/theme-provider";
 
@@ -63,8 +64,10 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <SiteHeader />
-          {children}
+          <ContactModalProvider>
+            <SiteHeader />
+            {children}
+          </ContactModalProvider>
         </ThemeProvider>
       </body>
     </html>

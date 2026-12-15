@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -9,6 +8,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { PageTitleText } from "@/components/site/page-title-text";
 import { fadeUp, stagger } from "@/lib/animation";
 import { projects } from "@/lib/projects";
+import { ContactModalTrigger } from "@/components/contact/contact-modal";
 
 export function ProjectsPage() {
   const shouldReduceMotion = useReducedMotion();
@@ -185,13 +185,12 @@ export function ProjectsPage() {
                 love to hear what you have in mind.
               </p>
             </div>
-            <Link
-              href="/contact"
+            <ContactModalTrigger
               className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
             >
               Start a conversation
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            </ContactModalTrigger>
           </motion.div>
         </section>
       </main>

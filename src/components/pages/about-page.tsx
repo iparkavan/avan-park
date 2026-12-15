@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -16,6 +15,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { PageTitleText } from "@/components/site/page-title-text";
 import { capabilities, technologyGroups } from "@/lib/home";
 import { fadeUp, stagger } from "@/lib/animation";
+import { ContactModalTrigger } from "@/components/contact/contact-modal";
 
 const principles = [
   {
@@ -66,13 +66,12 @@ export function AboutPage() {
               experiences that make sense, solve real problems, and move ideas
               forward.
             </p>
-            <Link
-              href="/contact"
+            <ContactModalTrigger
               className="group mt-9 inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
             >
               Get to know us
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
+            </ContactModalTrigger>
           </motion.div>
 
           <motion.div
@@ -315,13 +314,12 @@ export function AboutPage() {
                 conversation.
               </p>
             </div>
-            <Link
-              href="/contact"
+            <ContactModalTrigger
               className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
             >
               Talk to us
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            </ContactModalTrigger>
           </motion.div>
         </section>
       </main>

@@ -79,55 +79,44 @@
 :root {
   --radius: 0.25rem;
 
-  /* Brand */
   --obsidian: oklch(0.178 0 0);
   --titanium: oklch(0.58 0.012 260);
   --surface: oklch(1 0 0);
 
-  /* Base */
   --background: oklch(0.966 0.004 106);
   --foreground: var(--obsidian);
 
-  /* Cards */
   --card: oklch(1 0 0);
   --card-foreground: var(--obsidian);
 
   --popover: oklch(1 0 0);
   --popover-foreground: var(--obsidian);
 
-  /* Primary */
   --primary: var(--obsidian);
   --primary-foreground: oklch(0.966 0.004 106);
 
-  /* Secondary */
   --secondary: oklch(0.925 0.004 106);
   --secondary-foreground: var(--obsidian);
 
-  /* Muted */
   --muted: oklch(0.925 0.004 106);
   --muted-foreground: var(--titanium);
 
-  /* Accent */
   --accent: oklch(0.925 0.004 106);
   --accent-foreground: var(--obsidian);
 
-  /* Destructive */
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0 0);
 
-  /* Borders */
   --border: oklch(0.91 0.004 106);
   --input: oklch(0.91 0.004 106);
   --ring: var(--titanium);
 
-  /* Charts */
   --chart-1: var(--obsidian);
   --chart-2: var(--titanium);
   --chart-3: oklch(0.8 0 0);
   --chart-4: oklch(0.4 0 0);
   --chart-5: oklch(0.65 0 0);
 
-  /* Sidebar */
   --sidebar: oklch(0.966 0.004 106);
   --sidebar-foreground: var(--obsidian);
   --sidebar-primary: var(--obsidian);
@@ -137,7 +126,6 @@
   --sidebar-border: oklch(0.91 0.004 106);
   --sidebar-ring: var(--titanium);
 
-  /* Shadows */
   --shadow-soft: 0 24px 60px -30px oklch(0.178 0 0 / 0.35);
 }
 

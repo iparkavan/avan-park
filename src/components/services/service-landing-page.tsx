@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -14,6 +13,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { SiteFooter } from "@/components/site/site-footer";
 import { PageTitleText } from "@/components/site/page-title-text";
 import { fadeUp, stagger } from "@/lib/animation";
+import { ContactModalTrigger } from "@/components/contact/contact-modal";
 import {
   servicePages,
   type ServicePageKey,
@@ -47,13 +47,12 @@ export function ServiceLandingPage({ service }: { service: ServicePageKey }) {
               {content.intro}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link
-                href="/contact"
+              <ContactModalTrigger
                 className="group inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
               >
                 Talk about your project
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+              </ContactModalTrigger>
               <span className="text-sm text-muted-foreground">
                 A thoughtful process, shaped around you.
               </span>
@@ -227,13 +226,12 @@ export function ServiceLandingPage({ service }: { service: ServicePageKey }) {
                   useful next step together.
                 </p>
               </div>
-              <Link
-                href="/contact"
+              <ContactModalTrigger
                 className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
               >
                 Start a conversation
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              </ContactModalTrigger>
             </div>
           </motion.div>
         </section>

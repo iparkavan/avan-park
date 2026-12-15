@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -15,6 +14,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { SiteFooter } from "@/components/site/site-footer";
 import { PageTitleText } from "@/components/site/page-title-text";
 import { fadeUp, stagger } from "@/lib/animation";
+import { ContactModalTrigger } from "@/components/contact/contact-modal";
 
 const values = [
   {
@@ -86,13 +86,12 @@ export function CareersPage() {
               want to make useful things. If that sounds like you, we&apos;d be
               glad to hear what you&apos;re interested in.
             </p>
-            <Link
-              href="/contact"
+            <ContactModalTrigger
               className="group mt-9 inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
             >
               Introduce yourself
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
+            </ContactModalTrigger>
           </motion.div>
 
           <motion.div
@@ -251,13 +250,12 @@ export function CareersPage() {
                 opportunities, tell us what kind of work you do and include a
                 portfolio or examples if you have them.
               </p>
-              <Link
-                href="/contact"
+              <ContactModalTrigger
                 className="group mt-7 inline-flex items-center gap-3 rounded-full bg-background px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-background/85"
               >
                 Get in touch
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              </ContactModalTrigger>
             </motion.div>
           </div>
         </section>

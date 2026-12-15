@@ -8,6 +8,7 @@ import { useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ContactModalTrigger } from "@/components/contact/contact-modal";
 import { PageTitleText } from "@/components/site/page-title-text";
 import { fadeUp, stagger } from "@/lib/animation";
 
@@ -221,7 +222,7 @@ export function HeroSection() {
         <div className="max-w-4xl">
           <motion.h1
             variants={fadeUp}
-            className="text-display max-w-4xl text-7xl font-semibold"
+            className="text-display max-w-4xl text-4xl font-semibold sm:text-5xl md:text-6xl lg:text-7xl"
           >
             <PageTitleText
               text="We Craft, Build & Grow Exceptional Digital Experiences."
@@ -249,15 +250,14 @@ export function HeroSection() {
               <ArrowRight className="size-4 shrink-0" />
             </Button>
 
-            <Button
+            <ContactModalTrigger
               variant="outline"
               size="lg"
               className="flex-row flex-nowrap gap-2 px-5"
-              render={<Link href="/contact" />}
             >
               <span className="whitespace-nowrap">Let&apos;s talk</span>
               <ArrowUpRight className="size-4 shrink-0" />
-            </Button>
+            </ContactModalTrigger>
           </motion.div>
         </div>
 

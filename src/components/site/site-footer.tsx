@@ -6,6 +6,7 @@ import { Logo } from "@/common/logo";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { ContactModalTrigger } from "@/components/contact/contact-modal";
 
 export function SiteFooter() {
   const { theme } = useTheme();
@@ -76,12 +77,11 @@ export function SiteFooter() {
           >
             Careers
           </Link>
-          <Link
-            href="/contact"
+          <ContactModalTrigger
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             Contact
-          </Link>
+          </ContactModalTrigger>
         </nav>
 
         <div className="grid content-start gap-3 text-sm text-muted-foreground">

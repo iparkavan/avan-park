@@ -1,8 +1,6 @@
-import Link from "next/link";
-
 import { ArrowRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { ContactModalTrigger } from "@/components/contact/contact-modal";
 
 export function ContactCTASection() {
   return (
@@ -21,15 +19,14 @@ export function ContactCTASection() {
           </h2>
         </div>
 
-        <Button
+        <ContactModalTrigger
           variant="hero"
           size="lg"
           className="flex-row flex-nowrap gap-2 px-5"
-          render={<Link href="/contact" />}
         >
           <span className="whitespace-nowrap">Let&apos;s talk</span>
           <ArrowRight className="size-4 shrink-0" />
-        </Button>
+        </ContactModalTrigger>
       </div>
     </section>
   );

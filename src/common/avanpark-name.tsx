@@ -1,4 +1,5 @@
 import React from "react";
+import { cn } from "cn";
 
 interface AvanParkLogoProps {
   width?: number | string;
@@ -19,7 +20,7 @@ const AvanParkNameLogo: React.FC<AvanParkLogoProps> = ({
       fill="none"
       role="img"
       aria-label="AvanPark"
-      className={`text-[#171717] dark:text-white ${className}`}
+      className={cn("text-[#171717] dark:text-white", className)}
       style={{ height: "auto" }}
     >
       <path d={LOGO_PATH} fill="currentColor" fillRule="evenodd" />
