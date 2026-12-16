@@ -25,8 +25,8 @@ export function SiteHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isServicesExpanded, setIsServicesExpanded] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
   const mobileMenuRef = useRef<HTMLElement | null>(null);
-  const mobileMenuToggleRef = useRef<HTMLButtonElement | null>(null);
   const isHomePage = pathname === "/";
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -45,8 +45,8 @@ export function SiteHeader() {
       const target = event.target;
       if (!(target instanceof Node)) return;
       if (
-        mobileMenuRef.current?.contains(target) ||
-        mobileMenuToggleRef.current?.contains(target)
+        headerRef.current?.contains(target) ||
+        mobileMenuRef.current?.contains(target)
       ) {
         return;
       }
@@ -62,6 +62,7 @@ export function SiteHeader() {
   return (
     <>
       <motion.header
+        ref={headerRef}
         initial={shouldReduceMotion ? false : { opacity: 0, y: -14 }}
         animate={{
           opacity: 1,
@@ -160,7 +161,9 @@ export function SiteHeader() {
               className="relative hidden sm:block"
             >
               <ContactModalTrigger
-                className="group relative block overflow-hidden rounded-lg bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/85 hover:text-white dark:bg-primary-foreground dark:text-background dark:hover:bg-primary-foreground/90 dark:hover:text-background"
+                variant="default"
+                size="default"
+                className="group relative overflow-hidden rounded-lg px-5 text-xs"
               >
                 <span className="relative z-10">Let&apos;s talk</span>
                 <motion.span
@@ -182,7 +185,6 @@ export function SiteHeader() {
             </motion.div>
             <button
               type="button"
-              ref={mobileMenuToggleRef}
               aria-label={
                 isMobileMenuOpen
                   ? "Close navigation menu"
@@ -339,7 +341,9 @@ export function SiteHeader() {
               </Link>
               <ContactModalTrigger
                 onClick={closeMobileMenu}
-                className="mt-2 rounded-lg bg-primary px-3 py-3 text-center text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 hover:text-white dark:bg-primary-foreground dark:text-background dark:hover:bg-primary-foreground/90 dark:hover:text-background"
+                variant="default"
+                size="default"
+                className="mt-2 w-full rounded-lg px-3 text-sm"
               >
                 Let&apos;s talk
               </ContactModalTrigger>
