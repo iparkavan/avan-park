@@ -15,7 +15,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { ContactModalTrigger } from "@/components/contact/contact-modal";
-const serviceGroups = [
+export const serviceGroups = [
   {
     title: "UI/UX Design & Development",
     services: [
@@ -201,9 +201,7 @@ export function SiteNavigationMainMenu() {
               </aside>
 
               <div className="border-t border-border px-6 py-4 md:col-span-2 lg:col-span-3">
-                <ContactModalTrigger
-                  className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/75"
-                >
+                <ContactModalTrigger className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/75">
                   Talk about your project
                   <ArrowRight className="size-4" />
                 </ContactModalTrigger>

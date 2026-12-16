@@ -48,7 +48,9 @@ export function ContactForm({
     <form
       onSubmit={handleSubmit}
       className={
-        isModal ? "flex flex-1 flex-col justify-between gap-y-3" : "space-y-7"
+        isModal
+          ? "flex min-h-0 flex-1 flex-col justify-between gap-y-1 sm:gap-y-3"
+          : "space-y-5 sm:space-y-7"
       }
       aria-describedby={fieldId("form-connection-note")}
     >
@@ -56,10 +58,16 @@ export function ContactForm({
 
       <div
         className={
-          isModal ? "grid grid-cols-2 gap-3" : "grid gap-4 sm:grid-cols-2"
+          isModal
+            ? "grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3"
+            : "grid grid-cols-1 gap-4 sm:grid-cols-2"
         }
       >
-        <div className={isModal ? "min-w-0 space-y-1" : "space-y-2"}>
+        <div
+          className={
+            isModal ? "min-w-0 space-y-0.5 sm:space-y-1" : "min-w-0 space-y-2"
+          }
+        >
           <Label
             className={isModal ? "text-xs" : undefined}
             htmlFor={fieldId("full-name")}
@@ -75,11 +83,15 @@ export function ContactForm({
             placeholder="Your name"
             required
             minLength={2}
-            className={isModal ? "text-xs sm:text-sm" : undefined}
+            className={isModal ? "h-8 text-xs sm:h-9 sm:text-sm" : undefined}
           />
         </div>
 
-        <div className={isModal ? "min-w-0 space-y-1" : "space-y-2"}>
+        <div
+          className={
+            isModal ? "min-w-0 space-y-0.5 sm:space-y-1" : "min-w-0 space-y-2"
+          }
+        >
           <Label
             className={isModal ? "text-xs" : undefined}
             htmlFor={fieldId("work-email")}
@@ -95,14 +107,18 @@ export function ContactForm({
             autoComplete="email"
             placeholder="you@company.com"
             required
-            className={isModal ? "text-xs sm:text-sm" : undefined}
+            className={isModal ? "h-8 text-xs sm:h-9 sm:text-sm" : undefined}
           />
         </div>
       </div>
 
       {/* Company */}
 
-      <div className={isModal ? "space-y-1" : "space-y-2"}>
+      <div
+        className={
+          isModal ? "space-y-0.5 sm:space-y-1" : "space-y-2"
+        }
+      >
         <Label
           className={isModal ? "text-xs" : undefined}
           htmlFor={fieldId("company")}
@@ -121,7 +137,7 @@ export function ContactForm({
           name="company"
           autoComplete="organization"
           placeholder={isModal ? "Company name or website" : "Where you work"}
-          className={isModal ? "text-xs sm:text-sm" : undefined}
+          className={isModal ? "h-8 text-xs sm:h-9 sm:text-sm" : undefined}
         />
       </div>
 
@@ -129,10 +145,16 @@ export function ContactForm({
 
       <div
         className={
-          isModal ? "grid grid-cols-2 gap-3" : "grid gap-4 sm:grid-cols-2"
+          isModal
+            ? "grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3"
+            : "grid grid-cols-1 gap-4 sm:grid-cols-2"
         }
       >
-        <div className={isModal ? "min-w-0 space-y-1" : "space-y-2"}>
+        <div
+          className={
+            isModal ? "min-w-0 space-y-0.5 sm:space-y-1" : "min-w-0 space-y-2"
+          }
+        >
           <Label
             className={isModal ? "text-xs" : undefined}
             htmlFor={fieldId("topic")}
@@ -146,7 +168,11 @@ export function ContactForm({
           <Select name="topic" required defaultValue={null}>
             <SelectTrigger
               id={fieldId("topic")}
-              className={isModal ? "w-full min-w-0 text-xs" : "w-full"}
+              className={
+                isModal
+                  ? "h-8 w-full min-w-0 text-xs sm:h-9"
+                  : "w-full"
+              }
             >
               <SelectValue
                 placeholder={isModal ? "Select a service" : "Select a topic"}
@@ -198,14 +224,14 @@ export function ContactForm({
         </div>
 
         {isModal && (
-          <div className="space-y-1">
+          <div className="min-w-0 space-y-0.5 sm:space-y-1">
             <Label className="text-xs" htmlFor={fieldId("timeline")}>
               Timeline
             </Label>
             <Select name="timeline" defaultValue="not-sure">
               <SelectTrigger
                 id={fieldId("timeline")}
-                className="w-full min-w-0 text-xs"
+                className="h-8 w-full min-w-0 text-xs sm:h-9"
               >
                 <SelectValue>
                   {(value: unknown) =>
@@ -228,7 +254,11 @@ export function ContactForm({
 
       {/* Message */}
 
-      <div className={isModal ? "space-y-1" : "space-y-2"}>
+      <div
+        className={
+          isModal ? "space-y-0.5 sm:space-y-1" : "space-y-2"
+        }
+      >
         <Label
           className={isModal ? "text-xs" : undefined}
           htmlFor={fieldId("message")}
@@ -248,7 +278,11 @@ export function ContactForm({
           required
           minLength={20}
           rows={isModal ? 2 : 6}
-          className={isModal ? "py-1.5 text-xs sm:text-sm" : undefined}
+          className={
+            isModal
+              ? "h-12 min-h-12 py-1.5 text-xs sm:h-16 sm:min-h-16 sm:text-sm"
+              : undefined
+          }
         />
       </div>
 
@@ -274,8 +308,8 @@ export function ContactForm({
       <div
         className={
           isModal
-            ? "flex flex-col gap-2 pt-1 sm:flex-row sm:items-center"
-            : "space-y-7"
+            ? "flex flex-col gap-1 pt-0 sm:flex-row sm:items-center sm:gap-2 sm:pt-1"
+            : "space-y-5 sm:space-y-7"
         }
       >
         <Button
@@ -285,7 +319,7 @@ export function ContactForm({
           className={
             isModal
               ? "h-8 px-3 text-xs"
-              : "flex-row flex-nowrap gap-2 rounded-full px-5"
+              : "w-full flex-row flex-nowrap gap-2 rounded-full px-5 sm:w-auto"
           }
         >
           <span className="whitespace-nowrap">
@@ -302,7 +336,7 @@ export function ContactForm({
           id={fieldId("form-connection-note")}
           className={
             isModal
-              ? "text-[11px] leading-4 text-muted-foreground"
+              ? "text-[10px] leading-3 text-muted-foreground sm:text-[11px] sm:leading-4"
               : "text-xs leading-5 text-muted-foreground"
           }
         >

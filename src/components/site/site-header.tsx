@@ -10,11 +10,11 @@ import {
   useReducedMotion,
   useScroll,
 } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { ContactModalTrigger } from "@/components/contact/contact-modal";
 import { ThemeToggle } from "@/components/site/theme-toggle";
-import { SiteNavigationMainMenu } from "./navigation-main-menu";
+import { SiteNavigationMainMenu, serviceGroups } from "./navigation-main-menu";
 import { Logo } from "@/common/logo";
 import AvanParkNameLogo from "@/common/avanpark-name";
 
@@ -25,6 +25,8 @@ export function SiteHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isServicesExpanded, setIsServicesExpanded] = useState(false);
+  const mobileMenuRef = useRef<HTMLElement | null>(null);
+  const mobileMenuToggleRef = useRef<HTMLButtonElement | null>(null);
   const isHomePage = pathname === "/";
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -35,6 +37,27 @@ export function SiteHeader() {
     setIsMobileMenuOpen(false);
     setIsServicesExpanded(false);
   };
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const handleOutsidePointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (
+        mobileMenuRef.current?.contains(target) ||
+        mobileMenuToggleRef.current?.contains(target)
+      ) {
+        return;
+      }
+
+      closeMobileMenu();
+    };
+
+    document.addEventListener("pointerdown", handleOutsidePointerDown);
+    return () =>
+      document.removeEventListener("pointerdown", handleOutsidePointerDown);
+  }, [isMobileMenuOpen]);
 
   return (
     <>
@@ -137,7 +160,7 @@ export function SiteHeader() {
               className="relative hidden sm:block"
             >
               <ContactModalTrigger
-                className="group relative block overflow-hidden bg-primary rounded-lg px-5 py-2.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/85"
+                className="group relative block overflow-hidden rounded-lg bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/85 hover:text-white dark:bg-primary-foreground dark:text-background dark:hover:bg-primary-foreground/90 dark:hover:text-background"
               >
                 <span className="relative z-10">Let&apos;s talk</span>
                 <motion.span
@@ -159,6 +182,7 @@ export function SiteHeader() {
             </motion.div>
             <button
               type="button"
+              ref={mobileMenuToggleRef}
               aria-label={
                 isMobileMenuOpen
                   ? "Close navigation menu"
@@ -200,6 +224,7 @@ export function SiteHeader() {
       <AnimatePresence initial={false}>
         {isMobileMenuOpen && (
           <motion.nav
+            ref={mobileMenuRef}
             id="site-mobile-navigation"
             aria-label="Mobile navigation"
             initial={
@@ -275,42 +300,31 @@ export function SiteHeader() {
                     }}
                     className="overflow-hidden"
                   >
-                    <div className="grid gap-1 pb-1 pl-3">
-                      {[
-                        {
-                          label: "Website Design & Development",
-                          href: "/website-design-development",
-                        },
-                        {
-                          label: "Mobile App Design",
-                          href: "/mobile-app-design",
-                        },
-                        {
-                          label: "SaaS & Web App Design",
-                          href: "/saas-web-app-design",
-                        },
-                        {
-                          label: "eCommerce & Shopify Websites",
-                          href: "/ecommerce-shopify-websites",
-                        },
-                        { label: "Interior Design", href: "/interior-design" },
-                        {
-                          label: "AI & Machine Learning Solutions",
-                          href: "/ai-machine-learning-solutions",
-                        },
-                        {
-                          label: "SEO & AI Search Optimisation",
-                          href: "/seo-ai-search-optimisation",
-                        },
-                      ].map(({ label, href }) => (
-                        <Link
-                          key={label}
-                          href={href}
-                          onClick={closeMobileMenu}
-                          className="rounded-lg px-3 py-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    <div className="grid gap-3 pb-2 pl-3">
+                      {serviceGroups.map((group) => (
+                        <section
+                          key={group.title}
+                          className="grid gap-1 border-b border-border pb-3"
                         >
-                          {label}
-                        </Link>
+                          <h3 className="px-3 py-1 text-xs font-semibold text-foreground underline underline-offset-4">
+                            {group.title}
+                          </h3>
+                          {group.services.map((service) => (
+                            <Link
+                              key={service.title}
+                              href={service.href}
+                              onClick={closeMobileMenu}
+                              className="rounded-lg px-3 py-2.5 transition-colors hover:bg-muted"
+                            >
+                              <span className="block text-sm font-medium text-foreground">
+                                {service.title}
+                              </span>
+                              <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                                {service.description}
+                              </span>
+                            </Link>
+                          ))}
+                        </section>
                       ))}
                     </div>
                   </motion.div>
@@ -325,7 +339,7 @@ export function SiteHeader() {
               </Link>
               <ContactModalTrigger
                 onClick={closeMobileMenu}
-                className="mt-2 rounded-lg bg-primary px-3 py-3 text-center text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
+                className="mt-2 rounded-lg bg-primary px-3 py-3 text-center text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 hover:text-white dark:bg-primary-foreground dark:text-background dark:hover:bg-primary-foreground/90 dark:hover:text-background"
               >
                 Let&apos;s talk
               </ContactModalTrigger>

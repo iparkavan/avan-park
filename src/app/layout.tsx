@@ -23,6 +23,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.avan-park.com"),
   title: "AvanPark — Technology, thoughtfully built",
 
   description:
@@ -35,10 +36,19 @@ export const metadata: Metadata = {
       "Thoughtful engineering, purposeful innovation, exceptional digital experiences.",
 
     type: "website",
+    images: [
+      {
+        url: "/logo.png",
+        width: 1280,
+        height: 1280,
+        alt: "AvanPark logo",
+      },
+    ],
   },
 
   twitter: {
     card: "summary_large_image",
+    images: ["/logo.png"],
   },
 };
 
