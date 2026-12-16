@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
+import { useState } from "react";
 
 import {
   NavigationMenu,
@@ -94,8 +95,13 @@ const serviceGroups = [
 ];
 
 export function SiteNavigationMainMenu() {
+  const [value, setValue] = useState<string | null>(null);
+  const closeMenu = () => setValue(null);
+
   return (
     <NavigationMenu
+      value={value}
+      onValueChange={setValue}
       align="center"
       className="relative z-50 hidden flex-1 justify-center md:flex"
     >
@@ -104,18 +110,21 @@ export function SiteNavigationMainMenu() {
           <NavigationMenuLink
             className={navigationMenuTriggerStyle()}
             render={<Link href="/#home">Home</Link>}
+            onClick={closeMenu}
           />
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuLink
             className={navigationMenuTriggerStyle()}
             render={<Link href="/projects">Projects</Link>}
+            onClick={closeMenu}
           />
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuLink
             className={navigationMenuTriggerStyle()}
             render={<Link href="/about">About</Link>}
+            onClick={closeMenu}
           />
         </NavigationMenuItem>
         <NavigationMenuItem>
@@ -131,6 +140,7 @@ export function SiteNavigationMainMenu() {
                 >
                   <Link
                     href="/#capabilities"
+                    onClick={closeMenu}
                     className="group mb-5 inline-flex items-center gap-2 text-base font-medium tracking-tight text-foreground"
                   >
                     {group.title}
@@ -142,6 +152,7 @@ export function SiteNavigationMainMenu() {
                       <li key={service.title}>
                         <Link
                           href={service.href}
+                          onClick={closeMenu}
                           className="group block rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <span className="block text-sm font-medium leading-5 text-primary transition-colors group-hover:text-primary/75">
@@ -160,6 +171,7 @@ export function SiteNavigationMainMenu() {
               <aside className="flex flex-col bg-muted/35 p-6 md:col-span-2 md:flex-row md:gap-6 lg:col-span-1 lg:flex-col lg:gap-0 lg:p-6">
                 <Link
                   href="/projects"
+                  onClick={closeMenu}
                   className="relative block aspect-[1.65] w-full shrink-0 overflow-hidden rounded-md bg-muted md:max-w-[45%] lg:aspect-[1.65] lg:max-w-none"
                 >
                   <Image
@@ -179,6 +191,7 @@ export function SiteNavigationMainMenu() {
                   </p>
                   <Link
                     href="/projects"
+                    onClick={closeMenu}
                     className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/75"
                   >
                     View project
@@ -203,6 +216,7 @@ export function SiteNavigationMainMenu() {
           <NavigationMenuLink
             className={navigationMenuTriggerStyle()}
             render={<Link href="/careers">Careers</Link>}
+            onClick={closeMenu}
           />
         </NavigationMenuItem>
       </NavigationMenuList>

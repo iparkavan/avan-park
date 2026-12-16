@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
 
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { ContactModalTrigger } from "@/components/contact/contact-modal";
 import { PageTitleText } from "@/components/site/page-title-text";
 import { fadeUp, stagger } from "@/lib/animation";
@@ -240,15 +240,17 @@ export function HeroSection() {
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-3">
-            <Button
-              variant="default"
-              size="lg"
-              className="flex-row flex-nowrap gap-2 px-5"
-              render={<Link href="/#projects" />}
+            <Link
+              href="/#projects"
+              className={buttonVariants({
+                variant: "default",
+                size: "lg",
+                className: "flex-row flex-nowrap gap-2 px-5",
+              })}
             >
               <span className="whitespace-nowrap">Explore our work</span>
               <ArrowRight className="size-4 shrink-0" />
-            </Button>
+            </Link>
 
             <ContactModalTrigger
               variant="outline"

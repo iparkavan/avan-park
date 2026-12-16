@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { fadeUp, stagger } from "@/lib/animation";
 import { projects, type Project } from "@/lib/projects";
 
@@ -30,14 +30,16 @@ export function ProjectsSection() {
             </p>
           </div>
 
-          <Button
-            variant="outline"
-            className="flex-row flex-nowrap gap-2 rounded-full px-5"
-            render={<Link href="/projects" />}
+          <Link
+            href="/projects"
+            className={buttonVariants({
+              variant: "outline",
+              className: "flex-row flex-nowrap gap-2 rounded-full px-5",
+            })}
           >
             <span className="whitespace-nowrap">View all projects</span>
             <ArrowUpRight className="size-4 shrink-0" />
-          </Button>
+          </Link>
         </div>
 
         <motion.div
