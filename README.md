@@ -37,3 +37,4 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 <!-- ΛVΛNPΛRK -->
 <!-- npx shadcn@latest apply --preset b7PaZO816h -->
+<!-- className="relative bg-popover/70 backdrop-blur-2xl backdrop-saturate-150" -->

@@ -238,7 +238,7 @@ export const servicePages = {
   "ai-machine-learning-solutions": {
     metaTitle: "AI & Machine Learning Solutions — AvanPark",
     metaDescription:
-      "Explore practical AI and machine learning solutions shaped around real workflows, responsible data use, and measurable needs.",
+      "Explore practical AI, machine learning, computer vision, and Generative AI experience grounded in research and end-to-end product engineering.",
     title: "AI & Machine Learning Solutions",
     headline: "Put intelligent technology to work on real problems.",
     titleAccent: "intelligent technology",

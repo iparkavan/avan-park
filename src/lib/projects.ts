@@ -20,34 +20,8 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "learnify",
-    number: "01",
-    title: "Learnify",
-    status: "Concept / in development",
-    category: "EdTech / Learning Management System",
-    description:
-      "A modern learning platform designed to make education more accessible through structured learning experiences and intelligent tools.",
-    focus:
-      "Structured learning, course discovery, and useful tools for learners.",
-    preview: "/imges/avanpark-learnify.png",
-    imageAlt: "Monochrome learning dashboard concept displayed on a device",
-  },
-  {
-    slug: "nilaurah",
-    number: "02",
-    title: "Nilaurah",
-    status: "Concept / in development",
-    category: "Smart Wearable Technology",
-    description:
-      "An exploration of intelligent wearable fragrance technology, combining compact electronics, connected experiences, and personalisation.",
-    focus: "Compact connected hardware and a personal fragrance experience.",
-    preview: "/imges/avanpark-nilaurah.png",
-    imageAlt:
-      "Brushed-metal wearable fragrance device and connected interface concept",
-  },
-  {
     slug: "avanpark-finance",
-    number: "03",
+    number: "01",
     title: "AvanPark Finance",
     status: "Concept / in development",
     category: "FinTech / Personal Finance",
@@ -59,7 +33,7 @@ export const projects: Project[] = [
   },
   {
     slug: "e-commerce-platform",
-    number: "04",
+    number: "02",
     title: "E-Commerce Platform",
     status: "Live application",
     category: "Commerce / Full-stack",
@@ -86,7 +60,7 @@ export const projects: Project[] = [
   },
   {
     slug: "learning-management-system",
-    number: "05",
+    number: "03",
     title: "Learning Management System (LMS)",
     status: "Live application",
     category: "EdTech / Learning Management",
@@ -116,7 +90,7 @@ export const projects: Project[] = [
   },
   {
     slug: "chat-application",
-    number: "06",
+    number: "04",
     title: "Chat Application",
     status: "Live application",
     category: "AI / Real-time messaging",

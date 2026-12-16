@@ -10,12 +10,14 @@ import {
   Sparkles,
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 
 import { SiteFooter } from "@/components/site/site-footer";
 import { PageTitleText } from "@/components/site/page-title-text";
 import { capabilities, technologyGroups } from "@/lib/home";
 import { fadeUp, stagger } from "@/lib/animation";
 import { ContactModalTrigger } from "@/components/contact/contact-modal";
+import { thikshayaMahendran } from "@/lib/ai-experience";
 
 const principles = [
   {
@@ -201,6 +203,94 @@ export function AboutPage() {
               </motion.article>
             ))}
           </motion.div>
+        </section>
+
+        <section
+          id="thikshaya-mahendran"
+          className="scroll-mt-24 border-y border-border bg-card/40"
+        >
+          <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-[0.8fr_1.2fr]">
+            <motion.div
+              variants={fadeUp}
+              initial={revealInitial}
+              whileInView="show"
+              viewport={{ once: true, amount: 0.25 }}
+            >
+              <p className="mb-5 text-xs uppercase tracking-[0.24em] text-muted-foreground">
+                Meet the team
+              </p>
+              <h2 className="text-display max-w-xl text-4xl font-semibold sm:text-5xl">
+                Experience where software meets intelligent systems.
+              </h2>
+              <p className="mt-5 max-w-xl leading-7 text-muted-foreground">
+                AI work at AvanPark is grounded in research, practical
+                engineering, and an understanding of the people who use the
+                tools we build.
+              </p>
+            </motion.div>
+
+            <motion.article
+              variants={fadeUp}
+              initial={revealInitial}
+              whileInView="show"
+              viewport={{ once: true, amount: 0.2 }}
+              className="rounded-3xl border border-border bg-background p-6 sm:p-8"
+            >
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-brand-gradient text-lg font-semibold text-white shadow-soft">
+                  TM
+                </span>
+                <div>
+                  <h3 className="text-2xl font-semibold tracking-tight">
+                    {thikshayaMahendran.name}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {thikshayaMahendran.role}
+                  </p>
+                  <p className="mt-2 text-xs uppercase tracking-[0.16em] text-primary">
+                    {thikshayaMahendran.experience}
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-6 leading-7 text-muted-foreground">
+                {thikshayaMahendran.bio}
+              </p>
+
+              <ul
+                aria-label="Thikshaya Mahendran's technical expertise"
+                className="mt-6 flex flex-wrap gap-2"
+              >
+                {thikshayaMahendran.expertise.map((skill) => (
+                  <li
+                    key={skill}
+                    className="rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 grid gap-3 sm:grid-cols-3">
+                {thikshayaMahendran.achievements.map((achievement) => (
+                  <p
+                    key={achievement}
+                    className="rounded-xl border border-border bg-card p-4 text-sm leading-6"
+                  >
+                    {achievement}
+                  </p>
+                ))}
+              </div>
+
+              <Link
+                href="/ai-machine-learning-solutions#thikshaya-ai-work"
+                className="group mt-7 inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/75"
+              >
+                Explore selected AI work
+                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </motion.article>
+          </div>
         </section>
 
         <section className="border-y border-border bg-foreground text-background">

@@ -18,6 +18,7 @@ import {
   servicePages,
   type ServicePageKey,
 } from "@/lib/service-pages";
+import { AIExperienceShowcase } from "@/components/services/ai-experience-showcase";
 
 export function ServiceLandingPage({ service }: { service: ServicePageKey }) {
   const content = servicePages[service];
@@ -162,6 +163,10 @@ export function ServiceLandingPage({ service }: { service: ServicePageKey }) {
             ))}
           </motion.div>
         </section>
+
+        {service === "ai-machine-learning-solutions" && (
+          <AIExperienceShowcase />
+        )}
 
         <section className="border-y border-border bg-foreground text-background">
           <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">

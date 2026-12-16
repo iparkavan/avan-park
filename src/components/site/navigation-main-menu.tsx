@@ -120,13 +120,7 @@ export function SiteNavigationMainMenu() {
             onClick={closeMenu}
           />
         </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuLink
-            className={navigationMenuTriggerStyle()}
-            render={<Link href="/about">About</Link>}
-            onClick={closeMenu}
-          />
-        </NavigationMenuItem>
+
         <NavigationMenuItem>
           <NavigationMenuTrigger className="relative bg-transparent after:pointer-events-none after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand-gradient after:opacity-0 after:transition-opacity hover:bg-muted/70 hover:after:opacity-70 data-popup-open:bg-muted/70 data-popup-open:after:opacity-100">
             Services
@@ -208,6 +202,14 @@ export function SiteNavigationMainMenu() {
               </div>
             </div>
           </NavigationMenuContent>
+        </NavigationMenuItem>
+
+        <NavigationMenuItem>
+          <NavigationMenuLink
+            className={navigationMenuTriggerStyle()}
+            render={<Link href="/about">About</Link>}
+            onClick={closeMenu}
+          />
         </NavigationMenuItem>
 
         <NavigationMenuItem>
