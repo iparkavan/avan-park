@@ -20,7 +20,7 @@ export function ContactCTASection() {
         </div>
 
         <ContactModalTrigger
-          variant="hero"
+          variant="secondary"
           size="lg"
           className="flex-row flex-nowrap gap-2 px-5"
         >

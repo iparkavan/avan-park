@@ -280,7 +280,7 @@ export function ContactForm({
       >
         <Button
           type="submit"
-          variant={isModal ? "default" : "hero"}
+          variant="default"
           size={isModal ? "default" : "lg"}
           className={
             isModal

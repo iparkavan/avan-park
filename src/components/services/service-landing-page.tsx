@@ -68,7 +68,7 @@ export function ServiceLandingPage({ service }: { service: ServicePageKey }) {
           >
             <ServiceIllustration
               service={service}
-              label={content.illustrationLabel}
+              label={content.imageAlt}
             />
           </motion.div>
         </section>
