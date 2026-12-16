@@ -128,7 +128,7 @@ export function SiteNavigationMainMenu() {
           />
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuTrigger className="bg-transparent hover:bg-muted/70 data-popup-open:bg-muted/70">
+          <NavigationMenuTrigger className="relative bg-transparent after:pointer-events-none after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand-gradient after:opacity-0 after:transition-opacity hover:bg-muted/70 hover:after:opacity-70 data-popup-open:bg-muted/70 data-popup-open:after:opacity-100">
             Services
           </NavigationMenuTrigger>
           <NavigationMenuContent className="w-[min(94vw,1180px)] overflow-hidden p-0">

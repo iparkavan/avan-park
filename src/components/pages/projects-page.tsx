@@ -1,11 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  Code2,
+  ExternalLink,
+  Eye,
+  GitBranch,
+  Sparkles,
+  Star,
+} from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { SiteFooter } from "@/components/site/site-footer";
 import { PageTitleText } from "@/components/site/page-title-text";
+import { buttonVariants } from "@/components/ui/button";
 import { fadeUp, stagger } from "@/lib/animation";
 import { projects } from "@/lib/projects";
 import { ContactModalTrigger } from "@/components/contact/contact-modal";
@@ -31,8 +40,9 @@ export function ProjectsPage() {
               <PageTitleText text="Ideas taking shape." accent="Ideas" />
             </h1>
             <p className="mt-7 max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
-              A look at concepts and products we&apos;re exploring—from learning
-              experiences to connected technology and personal finance.
+              A look at live applications and concepts in development—from
+              commerce and learning experiences to connected technology and
+              personal finance.
             </p>
           </motion.div>
 
@@ -91,16 +101,16 @@ export function ProjectsPage() {
             >
               <div>
                 <p className="mb-4 text-xs uppercase tracking-[0.24em] text-muted-foreground">
-                  Concepts &amp; products in progress
+                  Selected projects and concepts
                 </p>
                 <h2 className="text-display text-3xl font-semibold sm:text-4xl">
-                  Explore what we&apos;re thinking about.
+                  From live products to new concepts.
                 </h2>
               </div>
               <p className="max-w-md text-sm leading-6 text-muted-foreground">
-                These selected explorations are works in progress. They show
-                how we approach product questions—not finished client case
-                studies.
+                Explore live applications alongside concepts in development.
+                Each project includes its status, technology stack, and links
+                where available.
               </p>
             </motion.div>
           </div>
@@ -112,56 +122,179 @@ export function ProjectsPage() {
             initial={revealInitial}
             whileInView="show"
             viewport={{ once: true, amount: 0.1 }}
-            className="grid gap-6 md:grid-cols-2"
+            className="grid gap-20 md:gap-28"
           >
-            {projects.map((project) => (
-              <motion.article
-                key={project.slug}
-                variants={fadeUp}
-                className="group overflow-hidden rounded-3xl border border-border bg-card transition-shadow duration-300 hover:shadow-soft"
-              >
-                <div className="relative aspect-[5/3] overflow-hidden bg-muted">
-                  <Image
-                    src={project.preview}
-                    alt={project.imageAlt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-obsidian/90 px-3.5 py-2 text-[11px] font-medium text-white shadow-sm backdrop-blur-sm">
-                    {project.status}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-4 right-4 flex size-11 items-center justify-center rounded-full bg-background text-foreground shadow-sm"
+            {projects.map((project, index) => {
+              const actions = [
+                ...(project.live
+                  ? [
+                      {
+                        href: project.live,
+                        icon: ExternalLink,
+                        imageLabel: "Live Demo",
+                        label: "Live demo",
+                        variant: "default" as const,
+                      },
+                    ]
+                  : []),
+                ...(project.github
+                  ? [
+                      {
+                        href: project.github,
+                        icon: Code2,
+                        imageLabel: "Code",
+                        label: "View code",
+                        variant: "outline" as const,
+                      },
+                    ]
+                  : []),
+              ];
+
+              return (
+                <motion.article
+                  key={project.slug}
+                  variants={fadeUp}
+                  className="grid items-center gap-8 md:grid-cols-2 md:gap-10 lg:gap-16"
+                >
+                  <div
+                    className={`relative ${
+                      index % 2 === 1 ? "md:order-2" : ""
+                    }`}
                   >
-                    <ArrowUpRight className="size-4" />
-                  </span>
-                </div>
-                <div className="p-6 md:p-8">
-                  <div className="flex items-start justify-between gap-5">
+                    <div className="group/image relative aspect-[2/1] overflow-hidden rounded-2xl border border-border bg-card p-2 shadow-soft">
+                      <div className="relative size-full overflow-hidden rounded-xl">
+                        <Image
+                          src={project.preview}
+                          alt={project.imageAlt}
+                          fill
+                          unoptimized={project.preview.startsWith("http")}
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover transition-transform duration-700 group-hover/image:scale-[1.04]"
+                        />
+                        <div className="absolute inset-0 bg-linear-to-t from-background/80 via-transparent to-transparent" />
+                        <span className="absolute top-3 left-3 rounded-full border border-border/60 bg-background/90 px-3 py-1.5 text-[11px] font-medium text-foreground shadow-sm backdrop-blur-sm">
+                          {project.status}
+                        </span>
+                        {actions.length > 0 && (
+                          <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-0 transition-opacity duration-300 group-hover/image:opacity-100 group-focus-within/image:opacity-100">
+                            {actions.map((action) => {
+                              const Icon = action.icon;
+
+                              return (
+                                <a
+                                  key={action.label}
+                                  href={action.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className={buttonVariants({
+                                    variant: action.variant,
+                                    size: "sm",
+                                  })}
+                                >
+                                  <Icon
+                                    className="size-4"
+                                    aria-hidden="true"
+                                  />
+                                  {action.imageLabel}
+                                </a>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    {project.stats && (
+                      <div className="mt-5 flex justify-center gap-6 text-sm text-muted-foreground">
+                        <span
+                          aria-label={`${project.stats.stars} stars`}
+                          className="inline-flex items-center gap-1.5"
+                        >
+                          <Star className="size-4" aria-hidden="true" />
+                          <span aria-hidden="true">{project.stats.stars}</span>
+                        </span>
+                        <span
+                          aria-label={`${project.stats.forks} forks`}
+                          className="inline-flex items-center gap-1.5"
+                        >
+                          <GitBranch className="size-4" aria-hidden="true" />
+                          <span aria-hidden="true">{project.stats.forks}</span>
+                        </span>
+                        <span
+                          aria-label={`${project.stats.views} views`}
+                          className="inline-flex items-center gap-1.5"
+                        >
+                          <Eye className="size-4" aria-hidden="true" />
+                          <span aria-hidden="true">
+                            {project.stats.views.toLocaleString()}
+                          </span>
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div
+                    className={`space-y-5 ${
+                      index % 2 === 1 ? "md:order-1" : ""
+                    }`}
+                  >
                     <div>
                       <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
                         {project.category}
                       </p>
-                      <h3 className="mt-3 text-2xl font-semibold tracking-tight">
+                      <h3 className="mt-3 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
                         {project.title}
                       </h3>
+                      <p className="mt-4 leading-7 text-muted-foreground">
+                        {project.description}
+                      </p>
                     </div>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {project.number}
-                    </span>
+                    {project.technologies && (
+                      <div className="flex flex-wrap gap-2">
+                        {project.technologies.map((technology) => (
+                          <span
+                            key={technology}
+                            className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"
+                          >
+                            {technology}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {project.focus && (
+                      <p className="border-t border-border pt-4 text-sm">
+                        <span className="font-medium">Exploring: </span>
+                        <span className="text-muted-foreground">
+                          {project.focus}
+                        </span>
+                      </p>
+                    )}
+                    {actions.length > 0 && (
+                      <div className="flex flex-wrap gap-3 pt-1">
+                        {actions.map((action) => {
+                          const Icon = action.icon;
+
+                          return (
+                            <a
+                              key={action.label}
+                              href={action.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={buttonVariants({
+                                variant: action.variant,
+                                size: "default",
+                              })}
+                            >
+                              <Icon className="size-4" aria-hidden="true" />
+                              {action.label}
+                            </a>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
-                  <p className="mt-5 leading-7 text-muted-foreground">
-                    {project.description}
-                  </p>
-                  <p className="mt-5 border-t border-border pt-4 text-sm">
-                    <span className="font-medium">Exploring: </span>
-                    <span className="text-muted-foreground">{project.focus}</span>
-                  </p>
-                </div>
-              </motion.article>
-            ))}
+                </motion.article>
+              );
+            })}
           </motion.div>
         </section>
 

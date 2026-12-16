@@ -93,7 +93,6 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
             gap-0
             overflow-hidden
             border-0
-            bg-background
             p-0
             shadow-2xl
             sm:max-w-[974px]
@@ -118,7 +117,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
               "
             >
               {/* Background decoration */}
-              <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-blue-600/10 blur-3xl" />
+              <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
 
               {/* Top content */}
               <div className="relative z-10">
@@ -130,7 +129,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
               {/* Project process */}
               <div className="relative z-10 my-auto w-full space-y-0">
                 <div className="flex items-center gap-3 border-b border-white/15 py-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-blue-600 text-sm font-semibold">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-primary text-sm font-semibold">
                     1
                   </span>
 
@@ -140,7 +139,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                 </div>
 
                 <div className="flex items-center gap-3 border-b border-white/15 py-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-blue-600 text-sm font-semibold">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-primary text-sm font-semibold">
                     2
                   </span>
 
@@ -150,7 +149,7 @@ export function ContactModalProvider({ children }: { children: ReactNode }) {
                 </div>
 
                 <div className="flex items-center gap-3 py-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-blue-600 text-sm font-semibold">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-primary text-sm font-semibold">
                     3
                   </span>
 

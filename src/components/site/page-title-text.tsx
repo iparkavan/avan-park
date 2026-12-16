@@ -15,7 +15,7 @@ export function PageTitleText({ text, accent }: PageTitleTextProps) {
   return (
     <>
       {text.slice(0, accentStart)}
-      <span className="text-blue-600 dark:text-blue-400">
+      <span className="text-brand-gradient">
         {text.slice(accentStart, accentEnd)}
       </span>
       {text.slice(accentEnd)}
