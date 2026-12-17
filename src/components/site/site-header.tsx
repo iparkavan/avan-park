@@ -252,6 +252,7 @@ export function SiteHeader() {
               {[
                 { label: "Home", href: "/#home" },
                 { label: "Projects", href: "/projects" },
+                { label: "Work", href: "/work" },
                 { label: "About", href: "/about" },
               ].map(({ label, href }) => (
                 <Link
