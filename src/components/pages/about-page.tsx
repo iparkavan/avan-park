@@ -193,13 +193,13 @@ export function AboutPage() {
                 Meet the team
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </a>
-              <a
-                href="#team-work"
+              <Link
+                href="/work"
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
               >
                 Explore team work
                 <ArrowUpRight className="size-4" />
-              </a>
+              </Link>
             </div>
           </motion.div>
 
