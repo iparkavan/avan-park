@@ -178,18 +178,18 @@ export function HeroSection() {
     <section
       id="home"
       className="relative isolate min-h-svh overflow-hidden bg-background text-foreground"
-      //   onPointerMove={(event) => {
-      //     if (shouldReduceMotion || event.pointerType === "touch") return;
+    //   onPointerMove={(event) => {
+    //     if (shouldReduceMotion || event.pointerType === "touch") return;
 
-      //     const bounds = event.currentTarget.getBoundingClientRect();
-      //     pointerRef.current.x = event.clientX - bounds.left;
-      //     pointerRef.current.y = event.clientY - bounds.top;
-      //     pointerRef.current.active = true;
-      //     startAnimationRef.current?.();
-      //   }}
-      //   onPointerLeave={() => {
-      //     pointerRef.current.active = false;
-      //   }}
+    //     const bounds = event.currentTarget.getBoundingClientRect();
+    //     pointerRef.current.x = event.clientX - bounds.left;
+    //     pointerRef.current.y = event.clientY - bounds.top;
+    //     pointerRef.current.active = true;
+    //     startAnimationRef.current?.();
+    //   }}
+    //   onPointerLeave={() => {
+    //     pointerRef.current.active = false;
+    //   }}
     >
       <div
         aria-hidden="true"
@@ -241,7 +241,7 @@ export function HeroSection() {
 
           <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-3">
             <Link
-              href="/#projects"
+              href="/work"
               className={buttonVariants({
                 variant: "default",
                 size: "lg",

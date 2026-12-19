@@ -72,13 +72,11 @@ export function SiteHeader() {
           duration: shouldReduceMotion ? 0 : 0.55,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className={`z-30 border-b bg-background/50 text-foreground transition-[background-color,border-color] duration-300 ${
-          isHomePage ? "fixed inset-x-0 top-0" : "sticky top-0"
-        } ${
-          isScrolled
+        className={`z-30 border-b bg-background/50 text-foreground transition-[background-color,border-color] duration-300 ${isHomePage ? "fixed inset-x-0 top-0" : "sticky top-0"
+          } ${isScrolled
             ? "border-border/60"
             : "border-transparent"
-        }`}
+          }`}
         style={{
           backdropFilter: "blur(10px) saturate(150%)",
           WebkitBackdropFilter: "blur(10px) saturate(150%)",
@@ -98,9 +96,8 @@ export function SiteHeader() {
         />
 
         <div
-          className={`mx-auto flex max-w-7xl items-center justify-between transition-[height,padding] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            shouldReduceMotion ? "duration-0" : "duration-500"
-          } ${isScrolled ? "h-14 px-3 md:px-4" : "h-14 px-5 md:h-20 md:px-10"}`}
+          className={`mx-auto flex max-w-7xl items-center justify-between transition-[height,padding] ease-[cubic-bezier(0.22,1,0.36,1)] ${shouldReduceMotion ? "duration-0" : "duration-500"
+            } ${isScrolled ? "h-14 px-3 md:px-4" : "h-14 px-5 md:h-20 md:px-10"}`}
         >
           <Link
             href="/#home"
@@ -251,7 +248,7 @@ export function SiteHeader() {
             <div className="mx-auto grid max-w-7xl gap-1">
               {[
                 { label: "Home", href: "/#home" },
-                { label: "Projects", href: "/projects" },
+                // { label: "Projects", href: "/projects" },
                 { label: "Work", href: "/work" },
                 { label: "About", href: "/about" },
               ].map(({ label, href }) => (
